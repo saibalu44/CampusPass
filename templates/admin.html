@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Manage programs · Campus Pass</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/admin.js"></script></head><body>{% include "nav.html" %}<main class="wrap"><h1>Manage programs</h1><label for="program">Program to manage</label><select id="program"><option value="">New program</option></select><section class="panel"><form id="editor"><div class="fields">
+{% for field,label,limit in [('title','Program name',120),('college','College name',160),('description','Program details',1000),('venue','Venue name',160),('address','Venue address or directions',250),('city','City',100),('chief_guest','Chief guest name',120),('guest_details','Chief guest designation or bio',500)] %}
+<label>{{ label }}<input name="{{ field }}" required maxlength="{{ limit }}"></label>{% endfor %}
+<label>Program date<input type="date" name="date" required></label><label>Setting<select name="setting"><option>Indoor</option><option>Outdoor</option></select></label>
+<label>Price per seat (₹)<input type="number" name="price_rupees" value="0" min="0" max="999999.99" step="0.01" required></label></div>
+<fieldset class="media-editor"><legend>Tickets &amp; event photos</legend>
+<label>Total seats<input type="number" name="total_seats" value="5" min="1" max="500" required></label>
+<label for="photos">Event photos</label><p class="hint" id="photo-help">Choose up to four JPG, PNG or WebP images, up to 2 MiB each. The first is your cover. Choosing files replaces the gallery when you save.</p>
+<input id="photos" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="photo-help">
+<div id="preview" class="preview"></div><button id="remove-photos" class="link" type="button" hidden>Remove gallery</button></fieldset>
+<button id="save">Publish program</button></form><p id="message" role="status"></p></section></main></body></html>

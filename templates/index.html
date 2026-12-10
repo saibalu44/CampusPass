@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Campus Pass · Event booking</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script></head>
+<body data-account="{{ g.account.id }}">{% include "nav.html" %}
+<main class="wrap"><h1>College events</h1><div class="catalog"><aside class="college-nav"><label for="college-picker">Browse by college</label><select id="college-picker"></select><nav aria-label="College programs" id="program-list"></nav></aside><div class="catalog-body">
+<div class="columns"><section class="ticket" aria-labelledby="title"><div class="cover-wrap"><img id="cover" hidden alt=""><div id="gallery-controls" hidden><button type="button" id="prev" aria-label="Previous event photo">‹</button><span id="slide"></span><button type="button" id="next" aria-label="Next event photo">›</button></div></div><div class="poster"><span id="setting"></span><h2 id="title">Event details</h2><p id="description"></p></div>
+<div class="details"><dl><dt>College</dt><dd id="college"></dd><dt>Date</dt><dd id="date">—</dd><dt>Venue</dt><dd id="venue">—</dd><dt>Directions</dt><dd id="address"></dd><dt>Chief guest</dt><dd id="chief_guest"></dd><dt>Guest details</dt><dd id="guest_details"></dd></dl>
+<p id="weather" role="status"></p></div></section>
+<section class="panel"><h2>Book your seat</h2><p><strong id="price"></strong> per seat · Up to two active tickets per user for this program.</p>
+{% if not g.account.email %}<form id="email-form"><label for="receipt-email">Save your email for ticket confirmations</label><input type="email" id="receipt-email" maxlength="254" required autocomplete="email"><button>Save email</button></form>{% else %}<p>Confirmation email: {{ g.account.email }}</p>{% endif %}<p id="availability" role="status"></p><form id="form"><fieldset><legend>Choose a seat</legend><div id="seats"></div></fieldset><button type="button" id="refresh" class="link">Refresh seats</button>
+<label for="name">Attendee name</label><input id="name" required maxlength="80" autocomplete="name" placeholder="Your full name">
+<button id="book" disabled>Book selected seat</button></form><p role="status" id="message"></p></section></div>
+<section class="bookings"><h2>My bookings in this tab</h2><div id="mine" aria-live="polite"></div></section></div></div></main></body></html>
